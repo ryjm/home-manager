@@ -233,12 +233,12 @@ in
             setupLaunchAgents() {
               local oldDir newDir dstDir domain
 
-              newDir="$(readlink -m "$newGenPath/LaunchAgents")"
+              newDir="$(${pkgs.coreutils}/bin/readlink -m "$newGenPath/LaunchAgents")"
               dstDir=${lib.escapeShellArg dstDir}
               domain="gui/$UID"
 
               if [[ -n "''${oldGenPath:-}" ]]; then
-                oldDir="$(readlink -m "$oldGenPath/LaunchAgents")"
+                oldDir="$(${pkgs.coreutils}/bin/readlink -m "$oldGenPath/LaunchAgents")"
                 if [[ ! -d "$oldDir" ]]; then
                   verboseEcho "No previous LaunchAgents directory found"
                   oldDir=""
