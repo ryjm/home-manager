@@ -234,7 +234,7 @@ in
           # Apply the cleanup script on each leaf in the old
           # generation. The find command below will print the
           # relative path of the entry.
-          find "$oldGenFiles" '(' -type f -or -type l ')' -printf '%P\0' \
+          ${pkgs.findutils}/bin/find "$oldGenFiles" '(' -type f -or -type l ')' -printf '%P\0' \
             | xargs -0 bash ${cleanup} "$newGenFiles"
         }
 
