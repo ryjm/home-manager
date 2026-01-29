@@ -903,7 +903,8 @@ in
           ln -s $out/activate $out/bin/home-manager-generation
 
           substituteInPlace $out/activate \
-            --subst-var-by GENERATION_DIR $out
+            --subst-var-by GENERATION_DIR $out \
+            --subst-var-by READLINK ${pkgs.coreutils}/bin/readlink
 
           ln -s ${config.home-files} $out/home-files
           ln -s ${cfg.path} $out/home-path

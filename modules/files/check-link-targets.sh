@@ -4,7 +4,7 @@
 
 # A symbolic link whose target path matches this pattern will be
 # considered part of a Home Manager generation.
-homeFilePattern="$(readlink -e @storeDir@)/*-home-manager-files/*"
+homeFilePattern="$(@readlink@ -e @storeDir@)/*-home-manager-files/*"
 
 forcedPaths=(@forcedPaths@)
 

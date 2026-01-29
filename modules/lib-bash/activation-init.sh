@@ -65,7 +65,7 @@ function setupVars() {
 
     if [[ -e $currentGenGcPath ]] ; then
         declare -g oldGenPath
-        oldGenPath="$(readlink -e "$currentGenGcPath")"
+        oldGenPath="$(@READLINK@ -e "$currentGenGcPath")"
     fi
 }
 

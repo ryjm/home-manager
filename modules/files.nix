@@ -104,12 +104,13 @@ in
         check = pkgs.replaceVars ./files/check-link-targets.sh {
           inherit (config.lib.bash) initHomeManagerLib;
           inherit forcedPaths storeDir;
+          readlink = "${pkgs.coreutils}/bin/readlink";
         };
       in
       ''
         function checkNewGenCollision() {
           local newGenFiles
-          newGenFiles="$(readlink -e "$newGenPath/home-files")"
+          newGenFiles="$(${pkgs.coreutils}/bin/readlink -e "$newGenPath/home-files")"
           find "$newGenFiles" \( -type f -or -type l \) \
               -exec bash ${check} "$newGenFiles" {} +
         }
@@ -177,7 +178,7 @@ in
 
           # A symbolic link whose target path matches this pattern will be
           # considered part of a Home Manager generation.
-          homeFilePattern="$(readlink -e ${lib.escapeShellArg builtins.storeDir})/*-home-manager-files/*"
+          homeFilePattern="$(${pkgs.coreutils}/bin/readlink -e ${lib.escapeShellArg builtins.storeDir})/*-home-manager-files/*"
 
           newGenFiles="$1"
           shift 1
@@ -214,7 +215,7 @@ in
           _i "Creating home file links in %s" "$HOME"
 
           local newGenFiles
-          newGenFiles="$(readlink -e "$newGenPath/home-files")"
+          newGenFiles="$(${pkgs.coreutils}/bin/readlink -e "$newGenPath/home-files")"
           find "$newGenFiles" \( -type f -or -type l \) \
             -exec bash ${link} "$newGenFiles" {} +
         }
@@ -227,8 +228,8 @@ in
           _i "Cleaning up orphan links from %s" "$HOME"
 
           local newGenFiles oldGenFiles
-          newGenFiles="$(readlink -e "$newGenPath/home-files")"
-          oldGenFiles="$(readlink -e "$oldGenPath/home-files")"
+          newGenFiles="$(${pkgs.coreutils}/bin/readlink -e "$newGenPath/home-files")"
+          oldGenFiles="$(${pkgs.coreutils}/bin/readlink -e "$oldGenPath/home-files")"
 
           # Apply the cleanup script on each leaf in the old
           # generation. The find command below will print the
