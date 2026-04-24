@@ -139,9 +139,15 @@ in
               local dstPath="$2"
               local domain="$3"
               local agentName="$4"
+              local dstParent="''${dstPath%/*}"
 
               verboseEcho "Installing agent file to $dstPath"
-              if ! run install -Dm444 -T "$srcPath" "$dstPath"; then
+              if ! run mkdir -p "$dstParent"; then
+                errorEcho "Failed to create LaunchAgents directory '$dstParent'"
+                return 1
+              fi
+
+              if ! run /usr/bin/install -m444 "$srcPath" "$dstPath"; then
                 errorEcho "Failed to install agent file for '$agentName'"
                 return 1
               fi
